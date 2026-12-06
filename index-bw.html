@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Piyush Stories — News & Stories</title>
+  <style>
+    :root {
+      --bg:#ffffff; --surface:#ffffff; --surface-2:#f2f2f2; --text:#0a0a0a;
+      --muted:#666666; --line:#d9d9d9; --blue:#111111; --blue-2:#000000;
+      --soft-blue:#ececec; --shadow:0 12px 35px rgba(0,0,0,.08);
+    }
+    [data-theme="dark"] {
+      --bg:#000000; --surface:#0d0d0d; --surface-2:#161616; --text:#f5f5f5;
+      --muted:#9a9a9a; --line:#2a2a2a; --blue:#f2f2f2; --blue-2:#ffffff;
+      --soft-blue:#1c1c1c; --shadow:0 12px 35px rgba(0,0,0,.4);
+    }
+    img{filter:grayscale(1)}
+    [data-theme="dark"] .brandmark,[data-theme="dark"] .btn.primary{color:#000}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .topline{height:4px;background:linear-gradient(90deg,var(--blue),#8a8a8a)}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.5px;font-size:19px}
+    .brandmark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:white;font-weight:900}
+    .navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:14px}
+    .navlinks a:hover{color:var(--blue)}
+    .navright{display:flex;align-items:center;gap:10px}
+    .btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 15px;border-radius:9px;font-weight:650;font-size:13px}
+    .btn:hover{border-color:var(--blue);color:var(--blue)}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+    .btn.primary:hover{background:var(--blue-2)}
+    .iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:17px}
+    .hero{padding:55px 0 34px;border-bottom:1px solid var(--line)}
+    .eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.7px;text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(34px,5vw,54px);letter-spacing:-2px;line-height:1.05;margin:13px 0 12px}
+    .hero p{color:var(--muted);max-width:620px;line-height:1.7;margin:0}
+    .hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:30px}
+    .search{width:min(330px,100%);position:relative}
+    .search input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);outline:none}
+    .search span{position:absolute;left:14px;top:10px;color:var(--muted)}
+    main{padding:34px 0 70px}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .sectionhead h2{font-size:21px;letter-spacing:-.5px;margin:0}
+    .sectionhead span{font-size:12px;color:var(--muted)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+    .filter{padding:8px 13px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:12px;background:var(--surface)}
+    .filter.active{background:var(--soft-blue);border-color:var(--blue);color:var(--blue);font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .thumb{height:174px;background:linear-gradient(135deg,#ececec,#bdbdbd);display:grid;place-items:center;overflow:hidden;color:#444444;font-size:42px}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .cardbody{padding:17px}
+    .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-bottom:11px}
+    .tag{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+    .card h3{font-size:17px;line-height:1.35;letter-spacing:-.3px;margin:0 0 9px}
+    .excerpt{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 17px}
+    .read{font-size:12px;color:var(--blue);font-weight:800}
+    .empty{padding:50px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+    .newsletter{margin-top:60px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .newsletter h2{margin:0 0 8px;font-size:22px}
+    .newsletter p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .subscribeform{display:flex;gap:8px;min-width:min(390px,100%)}
+    .subscribeform input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:30;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
+    .overlay.show{display:flex}
+    .modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:25px;box-shadow:var(--shadow)}
+    .modalhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+    .modalhead h2{font-size:20px;margin:0}
+    .close{border:0;background:var(--surface-2);color:var(--text);width:34px;height:34px;border-radius:8px;font-size:20px}
+    .article-view{width:min(800px,100%)}
+    .article-view h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.3px}
+    .article-view .article-meta{color:var(--muted);font-size:12px;margin:14px 0 22px}
+    .article-cover{width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin:8px 0 20px}
+    .article-copy{font-size:16px;line-height:1.85;white-space:pre-wrap;color:var(--text)}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:12px;font-weight:750;color:var(--muted)}
+    .field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);outline:none}
+    .field textarea{min-height:130px;resize:vertical}
+    .hint{font-size:11px;color:var(--muted);line-height:1.55}
+    .adminbar{display:none;background:var(--soft-blue);border-bottom:1px solid var(--line);padding:10px 0}
+    .adminbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:12px;color:var(--blue)}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:11px 16px;border-radius:9px;font-size:13px;z-index:60;display:none;box-shadow:var(--shadow)}
+    .toast.show{display:block}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.newsletter{align-items:flex-start;flex-direction:column}.subscribeform{min-width:0;width:100%}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.nav{height:65px}.brand{font-size:16px}.navright .btn{padding:9px 10px}.hero{padding:40px 0 25px}.hero-bottom{align-items:stretch;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr;gap:15px}.thumb{height:190px}.newsletter{padding:22px}.subscribeform{flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal{padding:18px}}
+  </style>
+</head>
+<body data-theme="light">
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Piyush Stories home"><span class="brandmark">P</span><span id="brandName">PIYUSH <span style="color:var(--blue)">STORIES</span></span></a>
+      <nav class="navlinks"><a href="#latest">Latest</a><a href="#newsletter">Newsletter</a><a href="#about">About</a></nav>
+      <div class="navright">
+        <button class="btn" id="adminOpen">Publisher</button>
+        <button class="btn primary" id="subscribeTop">Subscribe</button>
+      </div>
+    </div>
+  </header>
+  <div class="adminbar" id="adminbar"><div class="wrap"><span>Publisher mode is active on this device.</span><button class="btn" id="logout">Exit publisher mode</button></div></div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Piyush Stories · Updates, ideas & perspectives</div>
+      <h1>Stories worth<br>paying attention to.</h1>
+      <p>Official updates, thoughtful articles and behind-the-scenes stories — all in one place. Explore the latest from Piyush Stories.</p>
+      <div class="hero-bottom">
+        <div><div class="eyebrow" style="letter-spacing:1px">Independent thinking. Clear reporting.</div></div>
+        <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search news and articles..." aria-label="Search news and articles"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="latest">
+    <div class="sectionhead"><h2>Latest stories</h2><span id="storyCount"></span></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All stories</button>
+      <button class="filter" data-category="News">News</button>
+      <button class="filter" data-category="Entertainment">Entertainment</button>
+      <button class="filter" data-category="Current Affairs">Current Affairs</button>
+      <button class="filter" data-category="Updates">Updates</button>
+      <button class="filter" data-category="Blog">Blog</button>
+      <button class="filter" data-category="Announcements">Announcements</button>
+    </div>
+    <div class="grid" id="storyGrid"></div>
+
+    <section class="newsletter" id="newsletter">
+      <div><div class="eyebrow">Stay in the loop</div><h2>Get the Piyush Stories briefing.</h2><p>Subscribe to receive new stories and important updates in your inbox.</p></div>
+      <form class="subscribeform" id="subscribeForm"><input type="email" id="subscriberEmail" placeholder="Your email address" required><button class="btn primary">Subscribe</button></form>
+    </section>
+  </main>
+
+  <footer id="about"><div class="wrap foot"><span>© <span id="year"></span> Piyush Stories. All rights reserved.</span><span>News · Ideas · Perspectives</span></div></footer>
+
+  <div class="overlay" id="articleOverlay"><article class="modal article-view"><div class="modalhead"><span class="eyebrow">Article</span><button class="close" data-close="articleOverlay">×</button></div><div id="articleContent"></div></article></div>
+
+  <div class="overlay" id="adminOverlay"><section class="modal">
+    <div class="modalhead"><h2 id="adminTitle">Publisher access</h2><button class="close" data-close="adminOverlay">×</button></div>
+    <div id="loginPanel">
+      <p class="hint">This demo publisher area is protected by a local passcode. Before going public, replace this with Firebase Authentication and secure publishing permissions.</p>
+      <div class="field"><label for="adminPassword">Publisher passcode</label><input id="adminPassword" type="password" placeholder="Enter demo passcode"></div>
+      <button class="btn primary" id="loginButton">Continue</button>
+      <p class="hint">Demo passcode: <strong>editor123</strong> (change it in the HTML before sharing this prototype).</p>
+    </div>
+    <div id="editorPanel" style="display:none">
+      <p class="hint">Create a news post or blog. In this standalone preview, posts and uploaded images are saved in this browser only.</p>
+      <form id="publishForm">
+        <div class="formgrid">
+          <div class="field"><label for="postCategory">Category</label><select id="postCategory"><option>News</option><option>Entertainment</option><option>Current Affairs</option><option>Updates</option><option>Blog</option><option>Announcements</option></select></div>
+          <div class="field"><label for="postDate">Publication date</label><input id="postDate" type="date" required></div>
+          <div class="field full"><label for="postTitle">Article title</label><input id="postTitle" maxlength="130" placeholder="Write a clear headline" required></div>
+          <div class="field full"><label for="postExcerpt">Short summary</label><textarea id="postExcerpt" style="min-height:75px" maxlength="240" placeholder="A short preview shown on the homepage" required></textarea></div>
+          <div class="field full"><label for="postBody">Full article</label><textarea id="postBody" placeholder="Write the complete article here..." required></textarea></div>
+          <div class="field full"><label for="postImage">Cover image (optional)</label><input id="postImage" type="file" accept="image/*"><span class="hint">For the demo, use a reasonably small image. A real public newsroom should store images in Firebase Storage.</span></div>
+        </div>
+        <button class="btn primary" type="submit">Publish story</button>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+      <div class="sectionhead"><h2 style="font-size:16px">Manage stories</h2><span>Delete demo posts</span></div>
+      <div id="manageList"></div>
+    </div>
+  </section></div>
+
+  <div class="overlay" id="subscribeOverlay"><section class="modal" style="width:min(520px,100%)">
+    <div class="modalhead"><h2>Stay connected</h2><button class="close" data-close="subscribeOverlay">×</button></div>
+    <p style="color:var(--muted);font-size:13px;line-height:1.65;margin-top:0">Share your details to hear about our upcoming events, and tell us if you would also like to subscribe to Piyush Stories.</p>
+    <form id="leadForm">
+      <div class="formgrid">
+        <div class="field"><label for="leadName">Full name</label><input id="leadName" required placeholder="Your name"></div>
+        <div class="field"><label for="leadEmail">Email</label><input id="leadEmail" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="leadPhone">Phone / WhatsApp</label><input id="leadPhone" type="tel" placeholder="+91 ..."></div>
+        <div class="field"><label for="leadCity">City</label><input id="leadCity" placeholder="e.g. Lucknow"></div>
+        <div class="field full"><label for="leadInterest">I'm interested in</label><select id="leadInterest"><option>Updates about future events</option><option>Subscription</option><option>Both events and subscription</option></select></div>
+        <div class="field full"><label for="leadNote">Anything else? (optional)</label><textarea id="leadNote" style="min-height:70px" placeholder="Topics you care about, questions, etc."></textarea></div>
+      </div>
+      <button class="btn primary" type="submit" style="width:100%">Submit my details</button>
+    </form>
+  </section></div>
+  <div class="toast" id="toast"></div>
+
+<script>
+  // ---------------------------------------------------------------
+  // QUICK SETUP
+  // 1. Change NEWSROOM_NAME and the demo publisher passcode below.
+  // 2. For a real public site, connect Firebase Auth, Firestore and Storage.
+  // 3. Add a payment provider + server-side payment verification for paid subscriptions.
+  // ---------------------------------------------------------------
+  const NEWSROOM_NAME = "PIYUSH STORIES";
+  const DEMO_PASSCODE = "editor123";
+  const STORAGE_KEY = "piyush_stories_posts_v2";
+  document.title = NEWSROOM_NAME + " — News & Stories";
+  document.getElementById("brandName").innerHTML = NEWSROOM_NAME.replace(" ", " <span style='color:var(--blue)'>") + "</span>";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const starterPosts = [
+ {
+  "id": "news-uppcs-prelims",
+  "category": "News",
+  "date": "2026-12-05",
+  "title": "UPPCS Prelims go ahead on 6 December as High Court refuses stay, protests continue",
+  "excerpt": "The Allahabad High Court allowed the exam but held back results until pending appeals on reservation are decided.",
+  "body": "The Uttar Pradesh Public Service Commission (UPPSC) will hold its PCS-2026 Preliminary Examination on Sunday, 6 December, after the Allahabad High Court refused on Friday to stay it. The exam is being held in two shifts across all 75 districts of the state, and around 8.79 lakh candidates are expected to appear.\n\nThe court order came during a week of protests. Hundreds of aspirants sat outside the commission's office in Prayagraj from 1 December, demanding that the exam be postponed or cancelled until clear reservation rules are framed. By Friday the sit-in had entered its fourth day.\n\nThe anger follows a run of setbacks for the commission. Within about a week, the High Court quashed the results of three recruitment examinations over discrepancies in how reservation provisions were applied. The commission has said the court orders do not concern the examination process itself, and it has filed a special appeal against the order cancelling the APO 2025 and UPPCS 2025 examinations.\n\nThe High Court's order has an important condition: results of the 6 December exam depend on the outcome of the pending appeals, so nothing can be declared until they are resolved. Aspirants say that leaves them unable to plan their preparation for mains.\n\nThe commission also said 89 candidates who had appeared in the PCS-2024 Mains could sit the prelims if they produced an order from a competent court by the morning of the exam.\n\nCandidates should check the official UPPSC website for any further notice.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "news-rbi-repo",
+  "category": "News",
+  "date": "2026-12-04",
+  "title": "RBI hikes repo rate by 50 basis points to 6%, home loan EMIs set to rise",
+  "excerpt": "The central bank's biggest single hike since September 2022 comes as inflation overshoots its upper limit.",
+  "body": "The Reserve Bank of India raised its policy repo rate by 50 basis points on Friday, 4 December 2026, taking it from 5.5% to 6%. Governor Sanjay Malhotra announced the decision after the three-day Monetary Policy Committee meeting, and the RBI kept its \"calibrated tightening\" stance.\n\nIt is the central bank's sharpest single increase since September 2022. It follows a 25 basis point hike in October, which was the first rate increase in almost four years and came after 125 basis points of cuts in 2025. Together, the two moves add up to 75 basis points of tightening in about two months.\n\nThe RBI's reasoning is inflation. Retail inflation was reported at 6.09% in October, above the bank's upper tolerance level of 6%, with food inflation near 9%. Rising crude oil prices and a volatile rupee were also cited. At the same time, the RBI raised its growth forecast for 2026-27 to 7.5%.\n\nFor ordinary people, the main effect is on loans. Borrowers with floating-rate home, car and personal loans should expect higher EMIs or longer repayment periods as banks pass the increase on. Savers may gain, since new fixed deposits could offer better rates.\n\nThe decision was not unanimous. Five of the six MPC members voted for a 50 basis point hike and one preferred 25. The minutes will be published on 18 December, and the next policy meeting is scheduled for 3 to 5 February 2027.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "ent-dunesday",
+  "category": "Entertainment",
+  "date": "2026-12-05",
+  "title": "Dunesday is coming: Avengers: Doomsday and Dune: Part Three open on the same day",
+  "excerpt": "Two giant films land on 18 December, and one is forecast to break the all-time opening-weekend record.",
+  "body": "Hollywood's biggest year-end clash is almost here. Marvel's Avengers: Doomsday and Denis Villeneuve's Dune: Part Three both open in cinemas on 18 December 2026, a showdown that fans have nicknamed \"Dunesday\".\n\nTrade forecasts show how large the gap is expected to be. Box Office Pro's long-range forecast puts Avengers: Doomsday at $370 to $400 million for its domestic opening weekend, while Dune: Part Three is projected at $85 to $100 million. Another tracker expects as much as $375 to $424 million. If that happens, Doomsday would beat the record set in July by Spider-Man: Brand New Day, which opened to about $360 million.\n\nMarvel badly needs the result. Its 2025 releases, Captain America: Brave New World and Thunderbolts, both fell short of expectations, so this film is seen as a test of whether the Avengers name can still pull crowds.\n\nIndian audiences get another big event soon after. Shah Rukh Khan's King is scheduled for 24 December. Some Indian listings put Avengers: Doomsday in local theatres on 17 December, a day before the US.\n\nThe Hunger Games: Sunrise on the Reaping opened on 20 November, so cinemas have a very busy holiday season ahead.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "ent-ramayana-global",
+  "category": "Entertainment",
+  "date": "2026-11-15",
+  "title": "Ramayana: Rise of a Legend nears $150 million worldwide in 43 territories",
+  "excerpt": "Nitesh Tiwari's epic is competing with Hollywood at the global box office after just 11 days.",
+  "body": "Ramayana: Rise of a Legend, the international title of Nitesh Tiwari's Ramayana: Part One, has become one of the biggest Indian films ever to travel overseas. According to figures reported by Deadline on 15 November, the film had earned $147.5 million worldwide after 11 days in cinemas.\n\nThat weekend, the film expanded into six more markets, taking it to 43 territories. It finished a very close second in the global rankings, behind Johnny Depp's Ebenezer, which opened to $42 million worldwide. Godzilla Minus Zero also crossed the $100 million mark the same weekend.\n\nThe numbers show how much interest there is in Indian mythology on the big screen. The film stars Ranbir Kapoor as Ram, Sai Pallavi as Sita and Yash as Ravana, and Sony Pictures handled its international release.\n\nThe film is planned as a two-part story, with the second part to follow later. Box office figures vary between trade sources, so the totals should be treated as estimates.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "ca-women-quota",
+  "category": "Current Affairs",
+  "date": "2026-12-03",
+  "title": "Parliament passes bills linking delimitation to 33% women's reservation",
+  "excerpt": "The Rajya Sabha cleared the Constitution (132nd Amendment) Bill by 177 votes to 65. It now needs ratification by the states.",
+  "body": "Parliament completed passage of a three-bill package on Thursday, 3 December 2026, that links the redrawing of constituencies to the long-delayed 33% reservation for women in the Lok Sabha and state assemblies.\n\nThe Rajya Sabha passed the Constitution (132nd Amendment) Bill, 2026, by 177 votes to 65, with all 242 members present voting. A two-thirds majority was needed, and the bar was 163. The Delimitation (Second) Bill and the Union Territories Laws (Amendment) Second Bill were passed later by voice vote. Two days earlier, the Lok Sabha had cleared the package by 363 votes to 166. The Opposition's attempt to send the bill to a select committee was rejected.\n\nThe vote is a turnaround for the government. An earlier attempt, the Constitution (131st Amendment) Bill, failed in the Lok Sabha in April, getting 298 votes in favour against 230, short of two-thirds.\n\nThe reservation was already promised by the Constitution (106th) Amendment Act of 2023, but it was tied to delimitation, so the new bills are the legal trigger for deciding which seats will be reserved. Reports say the package also expands the Lok Sabha significantly.\n\nThe Opposition raised concerns about timing, the effect on federal balance and the impact on states that have controlled population growth.\n\nBecause it is a constitutional amendment, at least half of the states, which means 14 of 28, must ratify it before the President's assent. Several states are expected to take it up this month.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "ca-modi-canada",
+  "category": "Current Affairs",
+  "date": "2026-12-04",
+  "title": "Modi to visit Canada on 11-12 December as India and Canada push for a trade deal",
+  "excerpt": "It is the first bilateral visit to Canada by an Indian prime minister since 2015.",
+  "body": "Prime Minister Narendra Modi will travel to Canada on 11 and 12 December 2026, Canadian Prime Minister Mark Carney announced on Friday. Modi will be in Toronto on 11 December and in Ottawa the next day. It will be the first bilateral visit to Canada by an Indian prime minister since 2015.\n\nThe main goal is to finalise a Comprehensive Economic Partnership Agreement (CEPA), with a target of raising two-way trade to $70 billion by 2030. Trade in goods and services was roughly $30 billion in 2025. Talks formally began in 2025, and the sixth round was held in New Delhi from 11 to 20 November. Reports say an announcement of the pact is possible during the visit, though Canada still lists it as under negotiation.\n\nThe two leaders are also expected to discuss energy, defence and security, artificial intelligence and critical minerals. Earlier this year, during Carney's visit to India, the two countries signed deals worth over $5.5 billion, including a $2.6 billion uranium supply agreement with Canada's Cameco.\n\nThe visit also marks the end of a long freeze in relations. Ties had been badly strained after a diplomatic rupture, and the recovery has been gradual through 2026.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "blog-exam-calm",
+  "category": "Blog",
+  "date": "2026-12-06",
+  "title": "Keeping your head when exam news keeps changing",
+  "excerpt": "Courts, notices and protests can shake any aspirant. Here are a few ways to stay steady while you wait for answers.",
+  "body": "This week, thousands of aspirants in Uttar Pradesh sat their exam in the middle of court orders, protests and unanswered questions. If you are preparing for any competitive exam, you may know how draining that uncertainty feels. Here are some habits that help.\n\n1. Control what you can. You can't decide when a result comes or how a court rules, but you can decide how many hours you study today. Make that your measure of a good day.\n\n2. Use one trusted source. Social media is full of rumours. Check the official website of the exam body and one reliable news outlet, and ignore the rest.\n\n3. Check news at fixed times. Choose one or two slots a day for updates. Constant refreshing eats study time and raises anxiety.\n\n4. Keep a revision rhythm. If dates move, a steady cycle of notes, mock tests and revision means you are ready whenever the exam comes.\n\n5. Protect your sleep and body. Short walks, regular meals and enough sleep improve memory more than an extra hour of tired reading.\n\n6. Talk to people. Study partners, family and mentors can remind you that you aren't alone, and sometimes the shared worry becomes shared planning.\n\n7. Have a plan B. Applying for more than one opportunity, such as a second exam or a skill course, lowers the pressure that comes from a single outcome.\n\nUncertainty is a part of every long preparation. The aspirants who do best are often not the ones who study the most hours, but the ones who stay consistent when things are unclear.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "upd-up-police-si",
+  "category": "Updates",
+  "date": "2026-12-05",
+  "title": "UP Police SI recruitment: applications open for 1,668 posts",
+  "excerpt": "Online registration runs from 5 December 2026 to 4 January 2027 on the UPPRPB portal.",
+  "body": "The Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB) has opened online applications for 1,668 posts of Sub Inspector and equivalent ranks. Registration began on 5 December 2026 and closes on 4 January 2027.\n\nThe vacancies are spread across three cadres. They include 115 posts of Sub Inspector (Civil Police), 1,513 posts of Platoon Commander (PAC) / Sub Inspector (Armed Police) and 40 posts of Platoon Commander / SI in the Special Security Force. Reports say the Civil Police posts are open to both men and women, while the armed-police and SSF posts are for men.\n\nGraduates aged 21 to 28 can apply. The pay scale is Level 6, ₹35,400 to ₹1,12,400. The application fee is ₹500 for General and OBC candidates and ₹400 for SC and ST candidates.\n\nApplicants must first complete One Time Registration (OTR), which includes identity verification such as Aadhaar-based OTP or DigiLocker. They then fill in personal and educational details and upload their photograph, signature and certificates. Post preferences cannot be changed after submission.\n\nSelection starts with a 400-mark written exam in OMR format, followed by physical standard and endurance tests. The written exam date has not been announced yet.\n\nAlways apply through the official UPPRPB website and keep your registration details and fee receipt safe.",
+  "image": "",
+  "locked": false
+ },
+ {
+  "id": "ann-piyush-stories",
+  "category": "Announcements",
+  "date": "2026-12-06",
+  "title": "Welcome to Piyush Stories: new look, new sections",
+  "excerpt": "A fresh black-and-white design, six sections and a simple way to stay connected for events and updates.",
+  "body": "Welcome to Piyush Stories, a home for news, ideas and stories that matter.\n\nWe have reorganised the site into six sections so you can find what you want quickly. News covers local and national stories, Entertainment covers films, shows and games, and Current Affairs follows politics and world events. Blog features longer opinion and advice pieces, Updates shares practical notices, and Announcements carries our own news.\n\nEvery story opens as a full article. Tap any card to read it, and use the search bar to look through everything we have published.\n\nWant to hear about upcoming events? Use the Stay connected form to share your name and email, and tell us if you'd like updates about events, a subscription, or both. We'll be in touch.\n\nThank you for reading and for being here at the start.",
+  "image": "",
+  "locked": false
+ }
+];
+  let posts = loadPosts();
+  let activeCategory = "All";
+  let publisherActive = false;
+
+  function loadPosts(){
+    try { const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)); return Array.isArray(saved)?saved:starterPosts; }
+    catch(e){ return starterPosts; }
+  }
+  function savePosts(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(posts));}catch(e){notify("Storage is full. Try a smaller image.");} }
+  function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function prettyDate(date){if(!date)return "";return new Date(date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});}
+  function notify(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+  function render(){
+    const query=document.getElementById("searchInput").value.trim().toLowerCase();
+    const visible=posts.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(!query||(p.title+" "+p.excerpt+" "+p.body).toLowerCase().includes(query))).sort((a,b)=>b.date.localeCompare(a.date));
+    document.getElementById("storyCount").textContent=visible.length+" "+(visible.length===1?"story":"stories");
+    const grid=document.getElementById("storyGrid");
+    grid.innerHTML=visible.length?visible.map(p=>`
+      <article class="card" tabindex="0" role="button" aria-label="Read ${escapeHTML(p.title)}" data-open="${escapeHTML(p.id)}">
+        <div class="thumb">${p.image?`<img src="${p.image}" alt="">`:"✦"}</div>
+        <div class="cardbody"><div class="meta"><span class="tag">${escapeHTML(p.category)}</span><span>${prettyDate(p.date)}</span></div>
+          <h3>${escapeHTML(p.title)}</h3><p class="excerpt">${escapeHTML(p.excerpt)}</p><span class="read">READ ARTICLE →</span>
+        </div>
+      </article>`).join(""):`<div class="empty">No stories found. Try another search or category.</div>`;
+    grid.querySelectorAll("[data-open]").forEach(card=>{
+      const open=()=>showArticle(card.dataset.open);
+      card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    });
+    if(publisherActive)renderManage();
+  }
+  function showArticle(id){
+    const p=posts.find(x=>x.id===id);if(!p)return;
+    document.getElementById("articleContent").innerHTML=`
+      <div class="eyebrow">${escapeHTML(p.category)}</div><h1>${escapeHTML(p.title)}</h1>
+      <div class="article-meta">Published ${prettyDate(p.date)} · ${NEWSROOM_NAME}</div>
+      ${p.image?`<img class="article-cover" src="${p.image}" alt="">`:""}
+      <div class="article-copy">${escapeHTML(p.body)}</div>`;
+    document.getElementById("articleOverlay").classList.add("show");
+  }
+  function openModal(id){document.getElementById(id).classList.add("show");}
+  function closeModal(id){document.getElementById(id).classList.remove("show");}
+  document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+  document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show");}));
+  document.getElementById("filters").addEventListener("click",e=>{
+    const b=e.target.closest("[data-category]");if(!b)return;
+    activeCategory=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();
+  });
+  document.getElementById("searchInput").addEventListener("input",render);
+  document.getElementById("subscribeTop").addEventListener("click",()=>openModal("subscribeOverlay"));
+  // Subscriber/event details are kept in this browser only. To actually receive them, connect Firebase/Formspree here.
+  document.getElementById("leadForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const lead={name:document.getElementById("leadName").value.trim(),email:document.getElementById("leadEmail").value.trim(),phone:document.getElementById("leadPhone").value.trim(),city:document.getElementById("leadCity").value.trim(),interest:document.getElementById("leadInterest").value,note:document.getElementById("leadNote").value.trim(),at:new Date().toISOString()};
+    try{const all=JSON.parse(localStorage.getItem("piyush_stories_leads_v1")||"[]");all.push(lead);localStorage.setItem("piyush_stories_leads_v1",JSON.stringify(all));}catch(err){}
+    notify("Thanks, "+lead.name.split(" ")[0]+"! We'll be in touch.");e.target.reset();closeModal("subscribeOverlay");
+  });
+  document.getElementById("subscribeForm").addEventListener("submit",e=>{
+    e.preventDefault();const email=document.getElementById("subscriberEmail").value.trim();
+    if(email){notify("Thanks for subscribing! Connect Firebase to store subscriber emails.");e.target.reset();}
+  });
+  document.getElementById("adminOpen").addEventListener("click",()=>openModal("adminOverlay"));
+  document.getElementById("loginButton").addEventListener("click",()=>{
+    if(document.getElementById("adminPassword").value===DEMO_PASSCODE){
+      publisherActive=true;document.getElementById("loginPanel").style.display="none";document.getElementById("editorPanel").style.display="block";
+      document.getElementById("adminTitle").textContent="Manage Piyush Stories";document.getElementById("adminbar").style.display="block";
+      document.getElementById("postDate").value=new Date().toISOString().slice(0,10);renderManage();
+    }else notify("Incorrect passcode.");
+  });
+  document.getElementById("logout").addEventListener("click",()=>{
+    publisherActive=false;document.getElementById("adminbar").style.display="none";document.getElementById("editorPanel").style.display="none";
+    document.getElementById("loginPanel").style.display="block";document.getElementById("adminTitle").textContent="Publisher access";document.getElementById("adminPassword").value="";
+  });
+  document.getElementById("publishForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(!publisherActive)return;
+    const file=document.getElementById("postImage").files[0];
+    let image="";
+    if(file){if(file.size>900000){notify("Please use an image smaller than 900 KB for this local demo.");return;}
+      image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+    }
+    posts.unshift({id:"post-"+Date.now(),category:document.getElementById("postCategory").value,date:document.getElementById("postDate").value,
+      title:document.getElementById("postTitle").value.trim(),excerpt:document.getElementById("postExcerpt").value.trim(),
+      body:document.getElementById("postBody").value.trim(),image,locked:false});
+    savePosts();e.target.reset();document.getElementById("postDate").value=new Date().toISOString().slice(0,10);
+    render();renderManage();notify("Story published on this browser.");closeModal("adminOverlay");
+  });
+  function renderManage(){
+    const box=document.getElementById("manageList");
+    box.innerHTML=posts.length?posts.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-size:12px;line-height:1.4">${escapeHTML(p.title)}</span><button class="btn" data-delete="${escapeHTML(p.id)}" style="color:var(--muted)">Delete</button></div>`).join(""):"<p class='hint'>No stories published yet.</p>";
+    box.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{
+      if(confirm("Delete this story from this browser?")){posts=posts.filter(p=>p.id!==b.dataset.delete);savePosts();render();renderManage();notify("Story deleted.");}
+    }));
+  }
+  render();
+</script>
+</body>
+</html>
